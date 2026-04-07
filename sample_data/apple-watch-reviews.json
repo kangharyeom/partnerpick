@@ -1,0 +1,68 @@
+[
+  {
+    "source": "sample",
+    "product_name": "애플 워치",
+    "review_id": "aw-001",
+    "author_id": "user-01",
+    "rating": 5,
+    "title": "배터리와 착용감이 만족스럽습니다",
+    "text": "하루 종일 차고 있어도 착용감이 좋고 배터리도 생각보다 오래 갑니다. 운동 기록이 깔끔하게 정리돼서 만족합니다.",
+    "image_urls": ["https://example.com/aw-001.jpg"],
+    "metadata": {"channel": "blog"}
+  },
+  {
+    "source": "sample",
+    "product_name": "애플 워치",
+    "review_id": "aw-002",
+    "author_id": "user-02",
+    "rating": 4,
+    "title": "디자인은 좋지만 가격은 아쉬움",
+    "text": "디자인은 확실히 예쁘고 마감도 좋습니다. 다만 가격이 높은 편이라 할인 타이밍에 구매하는 게 좋아 보여요.",
+    "image_urls": [],
+    "metadata": {"channel": "community"}
+  },
+  {
+    "source": "sample",
+    "product_name": "애플 워치",
+    "review_id": "aw-003",
+    "author_id": "user-03",
+    "rating": 5,
+    "title": "아이폰 연동이 빠르고 부드러워요",
+    "text": "앱 실행 속도와 아이폰 연동이 부드럽습니다. 알림 확인이나 간단한 운동 기록용으로 추천할 만합니다.",
+    "image_urls": ["https://example.com/aw-003-a.jpg", "https://example.com/aw-003-b.jpg"],
+    "metadata": {"channel": "sns"}
+  },
+  {
+    "source": "sample",
+    "product_name": "애플 워치",
+    "review_id": "aw-004",
+    "author_id": "user-04",
+    "rating": 4,
+    "title": "화면 밝기와 시인성이 좋네요",
+    "text": "야외에서도 화면 밝기가 괜찮고 시인성이 좋습니다. 밴드 교체도 쉬워서 스타일 바꾸기 좋습니다.",
+    "image_urls": ["https://example.com/aw-004.jpg"],
+    "metadata": {"channel": "blog"}
+  },
+  {
+    "source": "sample",
+    "product_name": "애플 워치",
+    "review_id": "aw-005",
+    "author_id": "user-05",
+    "rating": 3,
+    "title": "충전 주기가 짧게 느껴질 수 있어요",
+    "text": "기능은 만족하지만 사용 패턴에 따라 배터리 충전 주기가 짧게 느껴질 수 있습니다. 그래도 센서 정확도는 좋습니다.",
+    "image_urls": [],
+    "metadata": {"channel": "community"}
+  },
+  {
+    "source": "sample",
+    "product_name": "애플 워치",
+    "review_id": "aw-006",
+    "author_id": "user-06",
+    "rating": 5,
+    "title": "운동과 수면 기록이 편합니다",
+    "text": "운동 트래킹과 수면 기록이 편하고 앱 구성이 깔끔합니다. 입문용으로도 충분히 추천할 수 있습니다.",
+    "image_urls": ["https://example.com/aw-006.jpg"],
+    "metadata": {"channel": "sns"}
+  }
+]
