@@ -88,7 +88,11 @@
 ### 실행 예시
 
 ```bash
-python -m partnerpick_review.cli sample_data/apple-watch-reviews.json --top-n 5
+python -m partnerpick_review.cli json sample_data/apple-watch-reviews.json --top-n 5
+```
+
+```bash
+python -m partnerpick_review.cli url "https://example.com/product-page" --top-n 5 --output-dir outputs
 ```
 
 ### 입력 JSON 예시 필드
@@ -111,7 +115,21 @@ python -m partnerpick_review.cli sample_data/apple-watch-reviews.json --top-n 5
 - `shorts_tts`: TTS 스크립트, 길이 가이드, 오버레이 문구
 - `description`: 설명란 텍스트
 
+### URL 분석 결과 저장 방식
+
+- `url` 명령을 사용하면 `outputs/YYYY-MM-DD-제품명` 디렉터리가 생성된다.
+- 디렉터리 안에는 `product.md`, `reviews.md`, `blog.md`, `sns.md`, `youtube.md`, `shorts-tts.md`, `description.md`, `analysis.json` 이 저장된다.
+
+### 도메인별 맞춤 추출
+
+- `Amazon`: 상품 제목, 가격, 평점, 대표 이미지, 리뷰 영역 또는 리뷰 전용 페이지 기반 추출
+- `Coupang`: 상품 제목, 가격, 이미지, 리뷰 리스트 영역 기반 추출
+- `AliExpress`: 상품 제목, 가격, 메타 정보, 스크립트 내부 리뷰 문자열 기반 추출
+- `Naver Shopping`: 상품 제목, 메타 정보, 리뷰 팝업 링크 또는 리뷰 텍스트 블록 기반 추출
+- 그 외 도메인은 `JSON-LD Product/Review` 우선, 없으면 일반 HTML 휴리스틱으로 fallback 한다.
+
 ### 주의사항
 
 - 쇼핑몰 사이트 직접 크롤링은 각 플랫폼 약관, robots 정책, 저작권, 광고 정책을 먼저 확인해야 한다.
 - 생성 문장은 특정 리뷰어 개인의 표현 습관을 복제하지 않고, 설명형/추천형/균형형 같은 추상적 스타일 속성만 반영하도록 설계한다.
+- 일부 쇼핑몰은 리뷰가 동적으로 로딩되거나 로그인 뒤에만 노출되어 URL만으로 충분한 리뷰 추출이 되지 않을 수 있다.

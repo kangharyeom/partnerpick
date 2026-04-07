@@ -121,6 +121,16 @@ def synthesize_review(product_name: str, analyses: list[ReviewAnalysis], total_r
         if snippets:
             topic_lines.append(f"- {label}: " + " / ".join(snippets))
 
+    dominant_topic_text = ", ".join(topic_labels.get(topic, topic) for topic in ordered_topics)
+    if not dominant_topic_text:
+        dominant_topic_text = "전반적인 사용 경험"
+
+    closing_sentence = (
+        f"{product_name}는 전반적으로 {dominant_topic_text}에 대한 언급이 많았고, "
+        "실사용 기준에서 장점과 아쉬운 점이 함께 언급되는 편이다. "
+        "구매 전에는 배터리 체감, 착용감, 연동 안정성처럼 반복적으로 등장한 포인트를 우선 확인하는 방식이 적절하다."
+    )
+
     synthesized_review = "\n".join(
         [
             f"[{product_name} 리뷰 인사이트 요약]",
@@ -129,12 +139,7 @@ def synthesize_review(product_name: str, analyses: list[ReviewAnalysis], total_r
             "핵심 포인트:",
             *topic_lines,
             "정리 문장:",
-            (
-                f"{product_name}는 전반적으로 "
-                + ", ".join(topic_labels.get(topic, topic) for topic in ordered_topics)
-                + "에 대한 언급이 많았고, 실사용 기준에서 장점과 아쉬운 점이 함께 언급되는 편이다. "
-                "구매 전에는 배터리 체감, 착용감, 연동 안정성처럼 반복적으로 등장한 포인트를 우선 확인하는 방식이 적절하다."
-            ),
+            closing_sentence,
         ]
     )
 
