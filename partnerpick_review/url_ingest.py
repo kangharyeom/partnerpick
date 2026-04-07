@@ -17,6 +17,21 @@ USER_AGENT = (
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36"
 )
 
+BOILERPLATE_REVIEW_PHRASES = (
+    "상품리뷰 운영원칙",
+    "동일한 상품에 대해 작성된 상품 리뷰로",
+    "등록된 상품평이 없습니다",
+    "판매자는 다를 수 있습니다",
+)
+
+
+class FetchBlockedError(RuntimeError):
+    def __init__(self, url: str, status_code: int, message: str = "") -> None:
+        detail = message or f"Access blocked for {url} with status {status_code}"
+        super().__init__(detail)
+        self.url = url
+        self.status_code = status_code
+
 
 @dataclass(slots=True)
 class ProductPage:
@@ -36,6 +51,8 @@ class ProductPage:
 
 def fetch_html(url: str, timeout: int = 20) -> str:
     response = requests.get(url, headers={"User-Agent": USER_AGENT}, timeout=timeout)
+    if response.status_code in {401, 403}:
+        raise FetchBlockedError(url, response.status_code, "Remote site blocked automated access.")
     response.raise_for_status()
     if not response.encoding or response.encoding.lower() == "iso-8859-1":
         response.encoding = response.apparent_encoding or "utf-8"
@@ -258,6 +275,8 @@ def _extract_reviews_from_html(url: str, soup: BeautifulSoup, product_name: str)
         text = _clean_text(node.get_text(" ", strip=True))
         if len(text) < 40:
             continue
+        if _is_boilerplate_review_text(text):
+            continue
 
         title_node = node.find(["h2", "h3", "h4", "strong"])
         rating_node = node.find(attrs={"aria-label": re.compile(r"star|rating", re.I)})
@@ -289,6 +308,11 @@ def _extract_reviews_from_html(url: str, soup: BeautifulSoup, product_name: str)
         deduped.append(review)
 
     return deduped[:30]
+
+
+def _is_boilerplate_review_text(text: str) -> bool:
+    normalized = _clean_text(text)
+    return any(phrase in normalized for phrase in BOILERPLATE_REVIEW_PHRASES)
 
 
 def _extract_numeric_rating(text: str) -> float:

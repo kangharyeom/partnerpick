@@ -95,6 +95,10 @@ python -m partnerpick_review.cli json sample_data/apple-watch-reviews.json --top
 python -m partnerpick_review.cli url "https://example.com/product-page" --top-n 5 --output-dir outputs
 ```
 
+```bash
+python -m partnerpick_review.cli html saved-page.html --source-url "https://example.com/product-page" --top-n 5 --output-dir outputs
+```
+
 ### 입력 JSON 예시 필드
 
 - `source`
@@ -119,6 +123,7 @@ python -m partnerpick_review.cli url "https://example.com/product-page" --top-n 
 
 - `url` 명령을 사용하면 `outputs/YYYY-MM-DD-제품명` 디렉터리가 생성된다.
 - 디렉터리 안에는 `product.md`, `reviews.md`, `blog.md`, `sns.md`, `youtube.md`, `shorts-tts.md`, `description.md`, `analysis.json` 이 저장된다.
+- 원격 사이트가 403/차단을 반환하면 `html` 명령으로 브라우저에서 저장한 페이지 소스를 같은 파이프라인에 넣어 계속 분석할 수 있다.
 
 ### 도메인별 맞춤 추출
 
